@@ -1,8 +1,15 @@
 use opensubcore_rs::core::auth;
+use opensubcore_rs::opts;
 
-fn main() {
-    let server = "".to_string();
-    let username = "".to_string();
-    let password = "".to_string();
-    auth::authenticate(server, username, password).expect("authenticated");
+#[tokio::main]
+async fn main() -> Result<(), opts::Error> {
+    let mut args = opts::Args::from_env();
+    let server: Option<String> = args.opt("-s", "--server")?;
+    let username: Option<String> = args.opt("-u", "--user")?;
+    let password: Option<String> = args.opt("-p", "--password")?;
+    auth::authenticate(server.unwrap(), username.unwrap(), password.unwrap())
+        .await
+        .expect("authenticated");
+
+    Ok(())
 }
