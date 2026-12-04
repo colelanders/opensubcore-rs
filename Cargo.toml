@@ -4,3 +4,10 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+# May run into feature needs as I get further in, tokio, etc
+quick-xml = { version = "0.42", features = ["serialize"] }
+# May run into feature needs as I get further into streaming, xml, etc
+reqwest = "0.13"
+serde = { version = "1.0.229", features = ["derive"] }
+# May not need "full" feature set
+tokio = { version = "1.54", features = ["full"] } 
